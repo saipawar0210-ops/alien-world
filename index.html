@@ -1,10 +1,17 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Alien World - Another Dimension</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alien World</title>
 
     <style>
+
+        /* BASIC SETTINGS */
+
         * {
             margin: 0;
             padding: 0;
@@ -12,3577 +19,392 @@
         }
 
         body {
-    background: #030411;
-    color: white;
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
-    overflow-y: auto;
-}
+            min-height: 100vh;
+            background: #050617;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
 
-        /* Galaxy background */
+        /* GALAXY BACKGROUND */
 
-        .loading-screen {
-            height: 100vh;
-            width: 100%;
-            background:
-                radial-gradient(circle at center,
-                #25205c, #090b25 55%, #02030b);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
+        .universe {
             position: fixed;
             inset: 0;
-            z-index: 10;
+            background:
+                radial-gradient(ellipse at 20% 20%, #28205b, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, #172e52, transparent 50%),
+                #050617;
+            z-index: -3;
         }
 
-        /* Wormhole */
+        /* STARS */
 
-        .wormhole {
-            width: 280px;
-            height: 280px;
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image:
+                radial-gradient(white 1px, transparent 1.5px),
+                radial-gradient(#a8caff 1px, transparent 1.5px);
+            background-size: 65px 65px, 110px 110px;
+            background-position: 0 0, 35px 25px;
+            animation: starsMove 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes starsMove {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
+        }
+
+        /* SHOOTING STAR */
+
+        .shooting-star {
+            position: fixed;
+            top: 15%;
+            left: -150px;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, white);
+            transform: rotate(-30deg);
+            animation: shooting 6s linear infinite;
+        }
+
+        @keyframes shooting {
+            0% {
+                left: -150px;
+                top: 15%;
+                opacity: 0;
+            }
+
+            15% { opacity: 1; }
+
+            50% {
+                left: 100%;
+                top: 65%;
+                opacity: 0;
+            }
+
+            100% { opacity: 0; }
+        }
+
+        /* ALIEN PLANET */
+
+        .planet {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            right: -70px;
+            bottom: -100px;
             border-radius: 50%;
-            position: relative;
+
+            background: radial-gradient(
+                circle at 30% 30%,
+                #b4ffd8,
+                #36a89b 30%,
+                #19415e 65%,
+                #080b22
+            );
+
+            box-shadow: 0 0 70px #398eae;
+
+            animation: floating 7s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-25px);
+            }
+        }
+
+        /* MAIN PAGE */
+
+        .container {
+            min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            background: conic-gradient(
-                from 0deg,
-                #09051f,
-                #8b35ff,
-                #00d9ff,
-                #17105b,
-                #b14cff,
-                #09051f
-            );
-            box-shadow:
-                0 0 25px #792cff,
-                0 0 65px #164cff,
-                0 0 110px #00c8ff;
-            animation: rotate 7s linear infinite;
+            justify-content: space-evenly;
+            padding: 40px;
+            gap: 40px;
         }
 
-        .wormhole::before {
-            content: "";
-            position: absolute;
-            width: 78%;
-            height: 78%;
-            border-radius: 50%;
-            background: conic-gradient(
-                #09051f,
-                #00cfff,
-                #762bff,
-                #08091c,
-                #00cfff
-            );
-            box-shadow: 0 0 30px #00cfff;
+        /* WELCOME SECTION */
+
+        .welcome {
+            max-width: 500px;
+            animation: appear 1.5s ease;
         }
 
-        .wormhole::after {
-            content: "";
-            position: absolute;
-            width: 42%;
-            height: 42%;
-            border-radius: 50%;
-            background: #02030b;
-            box-shadow:
-                0 0 25px #00d9ff,
-                0 0 55px #7c2cff;
+        .welcome p {
+            color: #80f5d1;
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-bottom: 20px;
         }
 
-        @keyframes rotate {
-            from {
-                transform: rotate(0deg) scale(1);
-            }
-
-            to {
-                transform: rotate(360deg) scale(1.08);
-            }
+        .welcome h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.15;
+            color: #c3ffe7;
+            text-shadow: 0 0 25px #3df5c0;
         }
 
-        /* Loading message */
+        .welcome h2 {
+            color: #a995ff;
+            font-size: 30px;
+            margin-top: 12px;
+        }
 
-        .message {
-            margin-top: 45px;
-            font-size: 22px;
-            letter-spacing: 3px;
-            color: #b9eaff;
+        .welcome .description {
+            color: #b6bfd6;
+            letter-spacing: 1px;
+            line-height: 1.8;
+            margin-top: 22px;
+        }
+
+        /* LOGIN CARD */
+
+        .login-box {
+            width: 350px;
+            padding: 40px 30px;
             text-align: center;
-            animation: glow 2s ease-in-out infinite alternate;
+
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(125,255,221,0.4);
+            border-radius: 22px;
+
+            backdrop-filter: blur(15px);
+
+            box-shadow: 0 0 40px rgba(47,255,200,0.12);
+
+            animation: appear 2s ease;
         }
 
-        @keyframes glow {
+        .login-box h2 {
+            font-size: 30px;
+            color: #a6ffe0;
+            margin-bottom: 10px;
+        }
+
+        .login-box p {
+            color: #adb8d1;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        /* INPUT FIELDS */
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+
+            background: rgba(255,255,255,0.06);
+            border: 1px solid #526b85;
+            border-radius: 8px;
+
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #6dffca;
+            box-shadow: 0 0 12px #36dba9;
+        }
+
+        input::placeholder {
+            color: #aeb7cb;
+        }
+
+        /* LOGIN BUTTON */
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+
+            background: linear-gradient(90deg, #3bcaac, #7555df);
+            border: none;
+            border-radius: 8px;
+
+            color: white;
+            font-weight: bold;
+            letter-spacing: 2px;
+
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px #4cebc0;
+        }
+
+        /* ANIMATION */
+
+        @keyframes appear {
             from {
-                text-shadow: 0 0 5px #00cfff;
-                opacity: 0.6;
+                opacity: 0;
+                transform: translateY(35px);
             }
 
             to {
-                text-shadow: 0 0 20px #a34dff;
                 opacity: 1;
+                transform: translateY(0);
             }
         }
 
-        /* Actual webpage */
+        /* MESSAGE */
 
-        .main-page {
-    display: none;
-    height: 100vh;
-    width: 100%;
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at center, #18245d, #030411);
-}
+        #message {
+            margin-top: 18px;
+            color: #8fffd2;
+            font-size: 13px;
+        }
 
-        .main-page h1 {
-            font-size: 45px;
-            color: #65ddff;
-}
-/* FLOATING PARTICLES */
+        /* MOBILE RESPONSIVE */
 
-.particles {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    pointer-events: none;
-}
+        @media (max-width: 800px) {
 
-.particles span {
-    position: absolute;
-    width: 5px;
-    height: 5px;
-    background: #00d9ff;
-    border-radius: 50%;
-    box-shadow: 0 0 12px #00d9ff;
-    animation: float 6s infinite ease-in-out;
-}
+            body {
+                overflow-y: auto;
+            }
 
-.particles span:nth-child(1) {
-    top: 20%;
-    left: 20%;
-}
+            .container {
+                flex-direction: column;
+                padding: 45px 20px;
+            }
 
-.particles span:nth-child(2) {
-    top: 30%;
-    left: 75%;
-    animation-delay: 1s;
-}
+            .welcome {
+                text-align: center;
+            }
 
-.particles span:nth-child(3) {
-    top: 70%;
-    left: 15%;
-    animation-delay: 2s;
-}
+            .login-box {
+                width: 100%;
+                max-width: 350px;
+            }
 
-.particles span:nth-child(4) {
-    top: 80%;
-    left: 80%;
-    animation-delay: 3s;
-}
+        }
 
-.particles span:nth-child(5) {
-    top: 15%;
-    left: 55%;
-    animation-delay: 1.5s;
-}
-
-.particles span:nth-child(6) {
-    top: 60%;
-    left: 65%;
-    animation-delay: 2.5s;
-}
-
-.particles span:nth-child(7) {
-    top: 45%;
-    left: 10%;
-    animation-delay: 0.5s;
-}
-
-.particles span:nth-child(8) {
-    top: 85%;
-    left: 45%;
-    animation-delay: 3.5s;
-}
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-        opacity: 0.3;
-    }
-
-    50% {
-        transform: translateY(-35px);
-        opacity: 1;
-    }
-}
-        
-/* PROGRESS BAR */
-
-.progress-container {
-    width: 250px;
-    height: 5px;
-    background: #20254a;
-    border-radius: 10px;
-    margin-top: 30px;
-    overflow: hidden;
-}
-
-.progress-bar {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(
-        90deg, #00d9ff, #a34dff
-    );
-    box-shadow: 0 0 12px #00d9ff;
-    animation: loadingProgress 15s linear forwards;
-}
-
-@keyframes loadingProgress {
-    from {
-        width: 0%;
-    }
-
-    to {
-        width: 100%;
-   } 
-}  
-/* MINDORA ENTRANCE */
-
-.mindora {
-    position: absolute;
-    top: 50%;
-    left: -400px;
-    transform: translateY(-50%);
-    animation: mindoraEnter 4s ease-out forwards;
-    z-index: 2;
-}
-
-/* ORIGINAL ROBOT IMAGE */
-
-.mindora-image {
-    width: 280px;
-    height: auto;
-    display: block;
-    filter: drop-shadow(0 0 20px #00d9ff);
-}
-
-/* MOVEMENT */
-
-@keyframes mindoraEnter {
-
-    0% {
-        left: -400px;
-    }
-
-    100% {
-        left: 6%;
-    }
-
-}
-/* FLOATING STARS ON MAIN PAGE */
-
-.space-stars {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.space-stars span {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: #b9f4ff;
-    border-radius: 50%;
-    box-shadow: 0 0 10px #00d9ff, 0 0 20px #00d9ff;
-    animation: starFloat 5s ease-in-out infinite;
-}
-
-.space-stars span:nth-child(1) { top: 15%; left: 12%; }
-.space-stars span:nth-child(2) { top: 25%; left: 42%; animation-delay: 1s; }
-.space-stars span:nth-child(3) { top: 70%; left: 20%; animation-delay: 2s; }
-.space-stars span:nth-child(4) { top: 80%; left: 75%; animation-delay: 1.5s; }
-.space-stars span:nth-child(5) { top: 12%; left: 85%; animation-delay: 2.5s; }
-.space-stars span:nth-child(6) { top: 55%; left: 90%; animation-delay: 1s; }
-.space-stars span:nth-child(7) { top: 45%; left: 48%; animation-delay: 3s; }
-.space-stars span:nth-child(8) { top: 90%; left: 40%; animation-delay: 2s; }
-.space-stars span:nth-child(9) { top: 35%; left: 68%; animation-delay: 1.5s; }
-.space-stars span:nth-child(10) { top: 65%; left: 55%; animation-delay: 3s; }
-.space-stars span:nth-child(11) { top: 8%; left: 32%; animation-delay: 2s; }
-.space-stars span:nth-child(12) { top: 85%; left: 92%; animation-delay: 1s; }
-
-@keyframes starFloat {
-    0%, 100% {
-        transform: translateY(0);
-        opacity: 0.3;
-    }
-    50% {
-        transform: translateY(-25px);
-        opacity: 1;
-    }
-}
-/* MINDORA HOLOGRAPHIC SPEECH BUBBLE */
-
-.mindora-text {
-    position: absolute;
-    top: 35%;
-    left: 35%;
-    width: 55%;
-    padding: 25px;
-    text-align: left;
-
-    background: rgba(0, 170, 255, 0.12);
-    backdrop-filter: blur(12px);
-
-    border: 1px solid rgba(80, 220, 255, 0.8);
-    border-radius: 22px;
-
-    box-shadow:
-        0 0 15px rgba(0, 217, 255, 0.4),
-        inset 0 0 20px rgba(0, 217, 255, 0.1);
-
-    opacity: 0;
-    animation: bubbleAppear 1.5s ease forwards;
-    animation-delay: 4s;
-    z-index: 3;
-}
-
-.mindora-text::before {
-    content: "";
-    position: absolute;
-    left: -15px;
-    bottom: 25px;
-    border-top: 12px solid transparent;
-    border-bottom: 12px solid transparent;
-    border-right: 16px solid rgba(80, 220, 255, 0.8);
-}
-
-.mindora-text h2 {
-    color: #8cecff;
-    margin-bottom: 15px;
-    text-shadow: 0 0 10px #00d9ff;
-}
-
-.mindora-text p {
-    color: #e5faff;
-    font-size: 18px;
-    line-height: 1.7;
-    margin-bottom: 10px;
-}
-
-@keyframes bubbleAppear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}  
-/* SECRET DIMENSION DESIGN */
-
-.secret-dimension {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    padding: 35px;
-    text-align: center;
-    background:
-        radial-gradient(circle at 50% 50%,
-        #182b68, #080d2b 65%, #020411);
-    z-index: 5;
-    overflow-y: auto;
-}
-
-.secret-dimension h1 {
-    font-size: 42px;
-    color: #65ddff;
-    text-shadow: 0 0 20px #00d9ff;
-    margin-bottom: 12px;
-}
-
-.dimension-subtitle {
-    color: #c4eaff;
-    font-size: 18px;
-    margin-bottom: 40px;
-}
-
-/* PORTAL CONTAINER */
-
-.portal-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    max-width: 1100px;
-    margin: auto;
-}
-
-/* INDIVIDUAL PORTALS */
-
-.portal {
-    padding: 35px 20px;
-    min-height: 180px;
-    border: 1px solid #00d9ff;
-    border-radius: 20px;
-    background: rgba(0, 180, 255, 0.10);
-    box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
-    transition: 0.4s;
-}
-.portal:first-child {
-    background:
-        linear-gradient(rgba(0, 0, 20, 0.3), rgba(0, 0, 20, 0.6)),
-        url("images/Enchanted Crystal Forest at Night.png");
-    background-size: cover;
-    background-position: center;
-}
-.portal:nth-child(2) {
-    background:
-        linear-gradient(rgba(0, 0, 20, 0.3), rgba(0, 0, 20, 0.6)),
-      url("images/Lost Ocean_ Neon Citadel Beneath the Waves.png");
-
-    background-size: cover;
-    background-position: center;
-}
-.portal:nth-child(3) {
-    background:
-        linear-gradient(rgba(0, 0, 20, 0.3), rgba(0, 0, 20, 0.6)),
-        url("images/laboratory.jfif");
-
-    background-size: cover;
-    background-position: center;
-}
-.portal:nth-child(4) {
-    background:
-        linear-gradient(rgba(0, 0, 20, 0.3), rgba(0, 0, 20, 0.6)),
-        url("images/sky islands.jfif");
-
-    background-size: cover;
-    background-position: center;
-}
-.portal:nth-child(5) {
-    background:
-        linear-gradient(rgba(0, 0, 20, 0.3), rgba(0, 0, 20, 0.6)),
-        url("images/ancient temple.jfif");
-
-    background-size: cover;
-    background-position: center;
-}
-
-.portal h2 {
-    color: #79eaff;
-    margin-bottom: 15px;
-}
-
-.portal p {
-    color: #e5faff;
-    line-height: 1.5;
-}
-
-.portal:hover {
-    transform: translateY(-10px) scale(1.04);
-    box-shadow: 0 0 30px #00d9ff;
-    background: rgba(0, 180, 255, 0.2);
-}
-.enter-button {
-    margin-top: 20px;
-    padding: 14px 28px;
-    background: linear-gradient(90deg, #0077ff, #8b35ff);
-    color: white;
-    border: 1px solid #65ddff;
-    border-radius: 30px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 0 15px #00d9ff;
-    transition: 0.3s;
-}
-
-.enter-button:hover {
-    transform: scale(1.08);
-    box-shadow: 0 0 30px #00d9ff;
-}
-.explore-button {
-    margin-top: 18px;
-    padding: 11px 25px;
-    background: rgba(0, 15, 50, 0.8);
-    color: #65ddff;
-    border: 1px solid #00d9ff;
-    border-radius: 25px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 0 12px #00d9ff;
-    transition: 0.3s;
-}
-
-.explore-button:hover {
-    transform: scale(1.1);
-    background: #006bff;
-    color: white;
-    box-shadow: 0 0 25px #00d9ff;
-}
-/* CRYSTAL FOREST WORLD */
-
-.world-screen {
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    min-height: 100%;
-    overflow-y: auto;
-    text-align: center;
-    padding: 80px 20px;
-    box-sizing: border-box;
-
-    background:
-        linear-gradient(rgba(0, 0, 20, 0.3), rgba(0, 0, 20, 0.5)),
-        url("images/Enchanted Crystal Forest at Night.png");
-
-    background-size: cover;
-    background-position: center;
-    color: white;
-}
-
-.world-screen h1 {
-    font-size: 42px;
-    color: #8cecff;
-    text-shadow: 0 0 20px #00d9ff;
-}
-
-.world-screen p {
-    font-size: 19px;
-    margin: 25px;
-}
-/* CRYSTAL OBJECTS */
-
-.crystal-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 50px;
-    flex-wrap: wrap;
-    margin: 60px auto;
-}
-
-.crystal {
-    width: 150px;
-    padding: 25px 15px;
-    text-align: center;
-    font-size: 55px;
-    background: rgba(10, 30, 80, 0.65);
-    border: 1px solid #55ddff;
-    border-radius: 20px;
-    box-shadow: 0 0 20px #00cfff;
-    cursor: pointer;
-    transition: 0.4s;
-    animation: crystalGlow 2s infinite alternate;
-}
-
-.crystal {
-    width: 150px;
-    padding: 25px 15px;
-    text-align: center;
-    font-size: 55px;
-    background: rgba(10, 30, 80, 0.65);
-    border: 1px solid #55ddff;
-    border-radius: 20px;
-    box-shadow: 0 0 20px #00cfff;
-    cursor: pointer;
-    transition: 0.4s;
-    animation: crystalGlow 2s infinite alternate,
-               crystalFloat 3s ease-in-out infinite;
-}
-
-.crystal p {
-    font-size: 15px;
-    color: #b9f5ff;
-}
-
-.crystal:hover {
-    transform: translateY(-15px) scale(1.1);
-    box-shadow: 0 0 40px #00eaff;
-    animation-play-state: paused;
-}
-
-@keyframes crystalFloat {
-    0%, 100% {
-        translate: 0 0;
-    }
-    50% {
-        translate: 0 -12px;
-    }
-}
-.crystal:nth-child(1) {
-    animation-delay: 0s, 0s;
-}
-
-.crystal:nth-child(2) {
-    animation-delay: 0.5s, 0.8s;
-}
-
-.crystal:nth-child(3) {
-    animation-delay: 1s, 1.5s;
-}
-@keyframes crystalGlow {
-    from {
-        box-shadow: 0 0 10px #00cfff;
-    }
-    to {
-        box-shadow: 0 0 30px #8b5cff;
-    }
-}
-/* HOLOGRAPHIC CRYSTAL POPUP */
-
-.crystal-popup {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: rgba(0, 5, 30, 0.75);
-    backdrop-filter: blur(8px);
-    justify-content: center;
-    align-items: center;
-}
-
-.popup-content {
-    width: 340px;
-    max-width: 85%;
-    padding: 35px 25px;
-    text-align: center;
-    background: rgba(10, 35, 90, 0.9);
-    border: 2px solid #54eaff;
-    border-radius: 25px;
-    box-shadow: 0 0 25px #00dfff,
-                inset 0 0 25px rgba(0, 220, 255, 0.2);
-    animation: hologramAppear 0.5s ease;
-}
-
-.popup-icon {
-    font-size: 65px;
-    display: block;
-    margin-bottom: 15px;
-    filter: drop-shadow(0 0 15px #00eaff);
-}
-
-.popup-content h2 {
-    color: #7cecff;
-    text-shadow: 0 0 15px #00dfff;
-}
-
-.popup-content p {
-    color: white;
-    line-height: 1.7;
-}
-
-.popup-content button {
-    margin-top: 15px;
-    padding: 12px 22px;
-    border: 1px solid #55eaff;
-    border-radius: 25px;
-    background: #073b72;
-    color: white;
-    cursor: pointer;
-    box-shadow: 0 0 15px #00dfff;
-}
-
-.popup-content button:hover {
-    background: #087fc0;
-    box-shadow: 0 0 25px #00eaff;
-}
-
-@keyframes hologramAppear {
-    from {
-        opacity: 0;
-        transform: scale(0.7);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-.magic-particles {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.magic-particles span {
-    position: absolute;
-    bottom: -30px;
-    color: #9ffaff;
-    font-size: 22px;
-    text-shadow: 0 0 12px #00eaff,
-                 0 0 25px #8b5cff;
-    animation: particleRise 8s linear infinite;
-}
-
-.magic-particles span:nth-child(1) { left: 10%; animation-delay: 0s; }
-.magic-particles span:nth-child(2) { left: 25%; animation-delay: 2s; }
-.magic-particles span:nth-child(3) { left: 40%; animation-delay: 4s; }
-.magic-particles span:nth-child(4) { left: 55%; animation-delay: 1s; }
-.magic-particles span:nth-child(5) { left: 70%; animation-delay: 3s; }
-.magic-particles span:nth-child(6) { left: 85%; animation-delay: 5s; }
-.magic-particles span:nth-child(7) { left: 35%; animation-delay: 6s; }
-.magic-particles span:nth-child(8) { left: 90%; animation-delay: 7s; }
-
-@keyframes particleRise {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-    20% {
-        opacity: 1;
-    }
-    80% {
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(-100vh) rotate(180deg);
-        opacity: 0;
-    }
-}
-/* LOST OCEAN DESIGN */
-
-.ocean-screen {
-    background:
-        linear-gradient(rgba(0, 5, 30, 0.25), rgba(0, 5, 30, 0.55)),
-        url("images/Lost Ocean_ Neon Citadel Beneath the Waves.png");
-    background-size: cover;
-    background-position: center;
-}
-
-/* OCEAN DISCOVERIES */
-
-.ocean-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 50px;
-    flex-wrap: wrap;
-    margin: 60px auto;
-}
-
-.ocean-item {
-    width: 160px;
-    padding: 25px 15px;
-    text-align: center;
-    font-size: 55px;
-    background: rgba(0, 30, 70, 0.75);
-    border: 1px solid #55ddff;
-    border-radius: 20px;
-    box-shadow: 0 0 20px #00cfff;
-    cursor: pointer;
-    transition: 0.4s;
-    animation: oceanFloat 3s ease-in-out infinite;
-}
-
-.ocean-item:nth-child(2) {
-    animation-delay: 0.7s;
-}
-
-.ocean-item:nth-child(3) {
-    animation-delay: 1.4s;
-}
-
-.ocean-item p {
-    font-size: 15px;
-    color: #b9f5ff;
-}
-
-.ocean-item:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 35px #00eaff;
-}
-
-@keyframes oceanFloat {
-    0%, 100% {
-        translate: 0 0;
-    }
-    50% {
-        translate: 0 -12px;
-    }
-}
-/* FORGOTTEN LAB DESIGN */
-
-.lab-screen {
-    background:
-        linear-gradient(rgba(0, 5, 25, 0.35), rgba(0, 5, 25, 0.65)),
-        url("images/laboratory.jfif");
-
-    background-size: cover;
-    background-position: center;
-}
-
-/* LAB DISCOVERIES */
-
-.lab-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 50px;
-    flex-wrap: wrap;
-    margin: 60px auto;
-}
-
-.lab-item {
-    width: 170px;
-    padding: 25px 15px;
-    text-align: center;
-    font-size: 55px;
-
-    background: rgba(10, 25, 65, 0.8);
-    border: 1px solid #72eaff;
-    border-radius: 20px;
-
-    box-shadow: 0 0 20px #00d9ff;
-    cursor: pointer;
-    transition: 0.4s;
-
-    animation: labFloat 3s ease-in-out infinite;
-}
-
-.lab-item:nth-child(2) {
-    animation-delay: 0.8s;
-}
-
-.lab-item:nth-child(3) {
-    animation-delay: 1.6s;
-}
-
-.lab-item p {
-    font-size: 15px;
-    color: #b9f5ff;
-    margin: 10px 0 0;
-}
-
-.lab-item:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 35px #00eaff;
-}
-
-@keyframes labFloat {
-    0%, 100% {
-        translate: 0 0;
-    }
-
-    50% {
-        translate: 0 -12px;
-    }
-}
-/* SIRIUS PORTAL */
-
-.portal:nth-child(6) {
-    background:
-        linear-gradient(
-            rgba(0, 0, 20, 0.35),
-            rgba(0, 0, 20, 0.55)
-        ),
-        url("images/Sirius Holographic Cosmic Communiqué.png");
-
-    background-size: cover;
-    background-position: center;
-}
-/* SIRIUS WORLD */
-
-.sirius-screen {
-    background:
-        radial-gradient(circle at 50% 40%,
-        #54268f, #10133f 55%, #020411);
-}
-
-.sirius-screen h1 {
-    color: #c69aff;
-    text-shadow: 0 0 20px #a34dff;
-}
-.sirius-screen {
-    background:
-        linear-gradient(rgba(0, 5, 30, 0.35), rgba(0, 5, 30, 0.55)),
-        url("images/Sirius Holographic Cosmic Communiqué.png");
-    background-size: cover;
-    background-position: center;
-}
-
-.sirius-form {
-    width: 350px;
-    margin: 30px auto;
-    padding: 25px;
-    background: rgba(0, 20, 50, 0.65);
-    border: 1px solid #55dfff;
-    border-radius: 18px;
-    box-shadow: 0 0 25px #00bfff;
-}
-
-.sirius-form h2 {
-    color: #75eaff;
-    text-align: center;
-}
-
-.sirius-form label {
-    display: block;
-    color: white;
-    margin-top: 18px;
-}
-
-.sirius-form input {
-    width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    box-sizing: border-box;
-    background: rgba(0, 10, 35, 0.9);
-    border: 1px solid #55dfff;
-    border-radius: 8px;
-    color: white;
-}
-
-.sirius-form button {
-    width: 100%;
-    margin-top: 25px;
-    padding: 13px;
-    background: #087fba;
-    color: white;
-    border: 1px solid #75eaff;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-}
-.newyear-screen {
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    height: 100vh;
-    min-height: 100vh;
-    box-sizing: border-box;
-    background:
-        radial-gradient(circle at center, #172b65, #030514 80%);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
-}
-.newyear-screen h1 {
-    color: white;
-    font-size: 42px;
-    margin: 10px;
-    text-shadow: 0 0 15px #00cfff, 0 0 30px #007bff;
-    animation: newyearGlow 2s infinite alternate;
-}
-.newyear-screen h2 {
-    font-size: 90px;
-    margin: 5px;
-    color: #ffd700;
-    text-shadow: 0 0 20px #ffb700, 0 0 45px #ff8c00;
-}
-.newyear-screen p {
-    color: white;
-    font-size: 19px;
-    margin: 8px;
-}
-@keyframes newyearGlow {
-    from {
-        text-shadow: 0 0 10px #00cfff;
-    }
-    to {
-        text-shadow: 0 0 30px #00cfff, 0 0 50px #ffffff;
-    }
-}
-
-.newyear-screen {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at center, #172b65, #030514 80%);
-}
-
-.firework {
-    position: absolute;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    animation: explode 2s ease-out infinite;
-    pointer-events: none;
-}
-
-.firework::before {
-    content: "";
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    left: -47px;
-    top: -47px;
-    border-radius: 50%;
-    background:
-        radial-gradient(circle, white 1px, transparent 2px),
-        radial-gradient(circle, #ffd700 2px, transparent 3px);
-    background-size: 15px 15px;
-    animation: burst 2s ease-out infinite;
-}
-
-@keyframes explode {
-    0% {
-        transform: scale(0);
-        opacity: 1;
-    }
-    100% {
-        transform: scale(1.5);
-        opacity: 0;
-    }
-}
-
-@keyframes burst {
-    0% {
-        transform: scale(0);
-        opacity: 1;
-    }
-    100% {
-        transform: scale(2.5);
-        opacity: 0;
-    }
-}
-/* NEW YEAR FULL SCREEN FIX */
-
-/* NEW YEAR FULL SCREEN */
-.world-screen.newyear-screen {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100vh;
-    padding: 15px;
-    overflow: hidden;
-    box-sizing: border-box;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-/* BIRTHDAY DIMENSION BACKGROUND */
-
-.birthday-scene {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-    display: none;
-
-    background:
-        radial-gradient(ellipse at 75% 35%, rgba(150, 55, 255, 0.35), transparent 35%),
-        radial-gradient(ellipse at 20% 70%, rgba(30, 120, 255, 0.30), transparent 40%),
-        radial-gradient(ellipse at 50% 50%, #18245c 0%, #10143d 45%, #030411 100%);
-
-    z-index: 100;
-}
-/* FLOATING COSMIC GALAXY PARTICLES */
-
-.birthday-particles {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.birthday-particles span {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #d9f5ff;
-
-    box-shadow:
-        0 0 6px #ffffff,
-        0 0 14px #00d9ff,
-        0 0 25px #a34dff;
-
-    animation: cosmicDrift 9s ease-in-out infinite;
-}
-
-/* Particle positions */
-
-.birthday-particles span:nth-child(1) {
-    top: 15%;
-    left: 12%;
-    animation-delay: 0s;
-}
-
-.birthday-particles span:nth-child(2) {
-    top: 35%;
-    left: 85%;
-    animation-delay: 1s;
-}
-
-.birthday-particles span:nth-child(3) {
-    top: 75%;
-    left: 20%;
-    animation-delay: 2s;
-}
-
-.birthday-particles span:nth-child(4) {
-    top: 80%;
-    left: 75%;
-    animation-delay: 3s;
-}
-
-.birthday-particles span:nth-child(5) {
-    top: 20%;
-    left: 55%;
-    animation-delay: 1.5s;
-}
-
-.birthday-particles span:nth-child(6) {
-    top: 55%;
-    left: 40%;
-    animation-delay: 2.5s;
-}
-
-.birthday-particles span:nth-child(7) {
-    top: 65%;
-    left: 90%;
-    animation-delay: 3.5s;
-}
-
-.birthday-particles span:nth-child(8) {
-    top: 10%;
-    left: 75%;
-    animation-delay: 4s;
-}
-
-/* Natural floating movement */
-
-@keyframes cosmicDrift {
-    0%, 100% {
-        transform: translate(0, 0) scale(0.8);
-        opacity: 0.35;
-    }
-
-    25% {
-        transform: translate(12px, -18px) scale(1.2);
-        opacity: 0.8;
-    }
-
-    50% {
-        transform: translate(-8px, -35px) scale(1);
-        opacity: 1;
-    }
-
-    75% {
-        transform: translate(15px, -15px) scale(0.9);
-        opacity: 0.6;
-    }
-}
-
-/* SIRIUS CONSTELLATION */
-
-.sirius-constellation {
-    position: absolute;
-    width: 420px;
-    max-width: 90%;
-    top: 8%;
-    left: 50%;
-    transform: translateX(-50%);
-    opacity: 0.75;
-    filter: drop-shadow(0 0 8px #00d9ff);
-}
-
-/* COSMIC ZORBY ENTRANCE */
-
-.zorby-entrance {
-    position: absolute;
-    top: 50%;
-    left: -350px;
-    width: 280px;
-    z-index: 5;
-    transform: translateY(-50%);
-}
-
-/* Start animation when birthday page opens */
-
-.birthday-scene.active .zorby-entrance {
-    animation: zorbyFlyIn 3s ease-out forwards;
-    animation-delay: 1s;
-}
-
-.zorby-character {
-    width: 100%;
-    height: auto;
-    display: block;
-    filter: drop-shadow(0 0 25px #36dfff);
-}
-
-/* Zorby flies in from the left */
-
-@keyframes zorbyFlyIn {
-
-    0% {
-        left: -350px;
-        transform: translateY(calc(-50% + 30px)) rotate(8deg);
-    }
-
-    70% {
-        left: 7%;
-        transform: translateY(calc(-50% - 8px)) rotate(-4deg);
-    }
-
-    85% {
-        left: 7%;
-        transform: translateY(calc(-50% + 5px)) rotate(2deg);
-    }
-
-    100% {
-        left: 7%;
-        transform: translateY(-50%) rotate(0deg);
-    }
-}
-/* ZORBY DIALOGUE BOX */
-
-.zorby-dialogue {
-    position: absolute;
-    left: 32%;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 48%;
-    padding: 25px;
-    background: rgba(12, 18, 55, 0.85);
-    border: 2px solid #36dfff;
-    border-radius: 20px;
-    box-shadow: 0 0 25px rgba(54, 223, 255, 0.5);
-    z-index: 6;
-    text-align: center;
-}
-
-.zorby-dialogue p {
-    color: white;
-    font-size: 22px;
-    line-height: 1.6;
-    text-shadow: 0 0 10px #36dfff;
-}
-/* BIRTHDAY REVEAL */
-
-.birthday-reveal {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0);
-    text-align: center;
-    width: 90%;
-    z-index: 10;
-    opacity: 0;
-}
-
-.birthday-reveal h1 {
-    color: #ffffff;
-    font-size: 55px;
-    text-shadow:
-        0 0 10px #36dfff,
-        0 0 25px #36dfff,
-        0 0 50px #a855f7;
-}
-.birthday-reveal.show {
-    animation: birthdayAppear 2s ease-out forwards;
-}
-
-@keyframes birthdayAppear {
-    0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0);
-    }
-
-    70% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1.15);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
-}
-/* NEW BIRTHDAY CELEBRATION PAGE */
-/* HORIZONTAL BIRTHDAY SLIDER */
-
-.birthday-slider {
-    display: flex;
-   width: 200%;
-    height: 100vh;
-    transition: transform 0.8s ease-in-out;
-}
-
-.birthday-page {
-    display: none;
-       position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 50% 10%, #422477, transparent 55%),
-        radial-gradient(ellipse at 80% 70%, #172d68, transparent 50%),
-        linear-gradient(180deg, #08051d, #111638, #08051d);
-    color: white;
-}
-/* INDIVIDUAL SLIDES */
-
-.birthday-hero,
-.birthday-gallery {
-    flex: 0 0 50%;
-    width: 50%;
-    height: 100vh;
-    min-height: 100vh;
-    box-sizing: border-box;
-    overflow: hidden;
-}
-/* BIRTHDAY HERO SECTION */
-
-.birthday-hero {
-    min-height: 100vh;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 40px 20px;
-    overflow: hidden;
-}
-
-.birthday-hero h1 {
-    position: relative;
-    z-index: 2;
-    font-size: clamp(32px, 5vw, 65px);
-    color: #fff4c7;
-    text-shadow:
-        0 0 12px #ffd76a,
-        0 0 30px #b65cff,
-        0 0 55px #00d9ff;
-    margin-bottom: 20px;
-}
-
-.birthday-hero p {
-    position: relative;
-    z-index: 2;
-    color: #dfd5ff;
-    font-size: 19px;
-    letter-spacing: 1px;
-}
-
-/* FIREWORKS AREA */
-
-.birthday-fireworks {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-}
-.firework {
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #ffd76a;
-    box-shadow:
-        0 0 10px #ffd76a,
-        0 0 25px #ff8cdb,
-        0 0 45px #8c7bff;
-    animation: fireworkBurst 2.5s ease-out infinite;
-}
-
-.burst-one {
-    top: 15%;
-    left: 25%;
-}
-
-.burst-two {
-    top: 20%;
-    right: 25%;
-    animation-delay: 0.8s;
-}
-
-.burst-three {
-    top: 35%;
-    left: 50%;
-    animation-delay: 1.6s;
-}
-
-@keyframes fireworkBurst {
-    0% {
-        transform: scale(0);
-        opacity: 0;
-        box-shadow: 0 0 0 transparent;
-    }
-
-    30% {
-        transform: scale(1);
-        opacity: 1;
-        box-shadow:
-            0 -35px #ffd76a,
-            25px -25px #ff8cdb,
-            35px 0 #8c7bff,
-            25px 25px #00d9ff,
-            0 35px #ffd76a,
-            -25px 25px #ff8cdb,
-            -35px 0 #8c7bff,
-            -25px -25px #00d9ff;
-    }
-
-    100% {
-        transform: scale(0.2);
-        opacity: 0;
-    }
-}
-
-/* BIRTHDAY CAKE */
-
-.birthday-cake {
-    position: relative;
-    width: 230px;
-    height: 190px;
-    margin-top: 35px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    animation: cakeEntrance 2s ease-out both,
-               cakeFloat 3s ease-in-out 2s infinite;
-}
-
-/* CANDLES */
-
-.cake-candles {
-    display: flex;
-    gap: 25px;
-    position: relative;
-    z-index: 3;
-}
-
-.cake-candles span {
-    width: 7px;
-    height: 35px;
-    background: linear-gradient(to right, #ffe6a3, #ffb52e);
-    border-radius: 4px;
-    position: relative;
-}
-
-/* CANDLE FLAMES */
-
-.cake-candles span::before {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 15px;
-    background: #ffdc68;
-    border-radius: 50% 50% 50% 0;
-    top: -17px;
-    left: -2px;
-    transform: rotate(-45deg);
-    box-shadow: 0 0 15px #ffbd45;
-    animation: candleGlow 0.8s ease-in-out infinite alternate;
-}
-
-/* TOP LAYER */
-
-.cake-top {
-    width: 125px;
-    height: 28px;
-    background: linear-gradient(135deg, #e8b5ff, #9a61e8);
-    border-radius: 50%;
-    margin-top: -2px;
-    z-index: 2;
-}
-
-/* MIDDLE LAYER */
-
-.cake-middle {
-    width: 150px;
-    height: 38px;
-    margin-top: -10px;
-    background: linear-gradient(90deg, #5937a5, #b47aff, #5937a5);
-    border-radius: 8px 8px 14px 14px;
-}
-
-/* BOTTOM LAYER */
-
-.cake-bottom {
-    width: 180px;
-    height: 45px;
-    margin-top: -3px;
-    background: linear-gradient(90deg, #243b91, #527be8, #243b91);
-    border-radius: 10px 10px 18px 18px;
-}
-
-/* CAKE PLATE */
-
-.cake-plate {
-    width: 210px;
-    height: 12px;
-    margin-top: 5px;
-    background: linear-gradient(90deg, #8e77ce, #e5d5ff, #8e77ce);
-    border-radius: 50%;
-    box-shadow: 0 0 20px #a58cff;
-}
-
-/* CAKE ANIMATIONS */
-
-@keyframes cakeEntrance {
-    from {
-        opacity: 0;
-        transform: translateY(70px) scale(0.7);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@keyframes cakeFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
-}
-
-@keyframes candleGlow {
-    from {
-        opacity: 0.7;
-        transform: rotate(-45deg) scale(0.9);
-    }
-    to {
-        opacity: 1;
-        transform: rotate(-45deg) scale(1.15);
-    }
-}
-/* FULL SCREEN COSMIC SCRAPBOOK */
-
-.birthday-gallery {
-    position: relative;
-    height: 100vh;
-    min-height: 100vh;
-    padding: 65px 35px;
-    box-sizing: border-box;
-    display: block;
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    background:
-        radial-gradient(ellipse at 50% 20%, #39256f, transparent 65%),
-        radial-gradient(ellipse at 80% 80%, #172d68, transparent 55%),
-        linear-gradient(180deg, #08051d, #111638, #08051d);
-}
-
-/* SCRAPBOOK LAYOUT */
-
-.final-caption-box {
-    display: block;
-    width: max-content;
-    max-width: none;
-    margin: 20px auto;
-    padding: 15px 22px;
-    border: 2px solid #b99a70;
-    border-radius: 12px;
-    background: #fff8e9;
-    color: #57432f;
-    font-family: Georgia, "Times New Roman", serif;
-    text-align: center;
-    line-height: 1.6;
-    box-shadow: 3px 3px 8px rgba(0,0,0,0.12);
-    box-sizing: border-box;
-}
-
-.final-caption-box p {
-    margin: 5px 0;
-    white-space: nowrap;
-}
-/* VINTAGE SCRAPBOOK COLLAGE */
-
-.photo-gallery {
-    position: relative;
-    isolation: isolate;
-
-    width: min(950px, 95%);
-    min-height: auto;
-    box-sizing: border-box;
-
-   margin: 15px auto 30px;
-   padding: 25px 25px;
-
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    justify-items: center;
-    gap: 12px 18px;
-
-    background:
-        radial-gradient(circle at 15% 20%, #fff9e9, transparent 35%),
-        radial-gradient(circle at 85% 75%, #e8d7b9, transparent 40%),
-        linear-gradient(135deg, #e9d9bd, #f8edda, #dfc9a8);
-
-    border: 12px solid #b99c75;
-    border-radius: 5px;
-
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
-}
-/* PHOTO 3 + CAPTIONS + GROUP PHOTO */
-
-.memory-three-four-layout {
-    grid-column: 1 / -1;
-    width: 100%;
-
-    display: grid;
-    grid-template-columns: 155px minmax(0, 1fr) 285px;
-
-    align-items: center;
-    gap: 15px;
-}
-/* PHOTO AND CAPTION GROUPS */
-
-.memory-card {
-    position: relative;
-    z-index: 2;
-
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-   gap: 4px;
-}
-
-/* INDIVIDUAL COLLAGE POSITIONS */
-
-.memory-one {
-    margin-top: 5px;
-}
-
-.memory-two {
-    margin-top: 35px;
-}
-
-.memory-three {
-    margin-top: 15px;
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-.memory-four {
-    width: 100%;
-    max-width: 350px;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* PHOTO CAPTIONS */
-
-.photo-captions {
-    flex: 1;
-    min-width: 0;
-    max-width: none;
-
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 7px;
-}
-
-.photo-captions .scrapbook-note {
-    width: 100%;
-    max-width: none;
-    text-align: left;
-    margin: 0;
-}
-
-/* VINTAGE PHOTO FRAMES */
-
-.photo-frame {
-    position: relative;
-    z-index: 2;
-
-    box-sizing: border-box;
-    padding: 8px;
-
-    background: #fff8e9;
-    border: 5px solid #c6a77e;
-
-    box-shadow:
-        0 7px 18px rgba(65, 43, 25, 0.3),
-        0 0 0 2px #f5e6ca;
-
-    transition: transform 0.4s ease;
-}
-
-.photo-frame img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.photo-frame:hover {
-    transform: scale(1.04) rotate(0deg);
-}
-
-/* VINTAGE SCRAPBOOK WASHI TAPE */
-
-.photo-frame::before,
-.photo-frame::after {
-    content: "";
-    position: absolute;
-    top: -9px;
-    width: 42px;
-    height: 16px;
-    background: rgba(211, 184, 137, 0.75);
-    border: 1px solid rgba(166, 137, 96, 0.35);
-    z-index: 5;
-    opacity: 0.9;
-}
-
-.photo-frame::before {
-    left: 12px;
-    transform: rotate(-25deg);
-}
-
-.photo-frame::after {
-    right: 12px;
-    transform: rotate(25deg);
-}
-
-/* PHOTO 1 — NATURAL RECTANGLE */
-
-.photo-one {
-    width: 155px;
-    height: 155px;
-    border-radius: 0;
-}
-
-.photo-one img {
-    border-radius: 0;
-}
-
-/* PHOTO 2 — NATURAL RECTANGLE */
-
-.photo-two {
-    width: 175px;
-    height: 155px;
-    border-radius: 0;
-}
-
-.photo-two img {
-    border-radius: 0;
-}
-
-/* PHOTO 3 — CIRCLE */
-
-.photo-three {
-    width: 155px;
-    height: 155px;
-    border-radius: 50%;
-}
-
-.photo-three img {
-    border-radius: 50%;
-}
-
-/* PHOTO 4 — GROUP PHOTO */
-
-.photo-four {
-    width: 285px;
-    height: 195px;
-    border-radius: 0;
-}
-.photo-four img {
-    border-radius: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-/* PHOTO ROTATIONS */
-
-.photo-one {
-    transform: rotate(-4deg);
-}
-
-.photo-two {
-    transform: rotate(3deg);
-}
-
-.photo-three {
-    transform: rotate(-3deg);
-}
-
-.photo-four {
-    transform: rotate(2deg);
-}
-/* PHOTO 4 POSITION */
-.memory-four {
-    grid-column: auto;
-    grid-row: auto;
-    width: 100%;
-    max-width: 350px;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.group-captions {
-    width: 100%;
-    max-width: 285px;
-}
-
-.group-captions .scrapbook-note {
-    width: 100%;
-    padding: 10px;
-    box-sizing: border-box;
-    border: 2px solid #b99a70;
-    border-radius: 8px;
-    background: #fff8e9;
-    text-align: center;
-}
-
-/* VINTAGE SCRAPBOOK CAPTIONS */
-
-.scrapbook-note {
-    width: 95%;
-    max-width: 310px;
-    box-sizing: border-box;
-
-    margin: 2px 0;
-    padding: 3px 5px;
-
-    color: #57432f;
-
-    font-family: "Georgia", "Times New Roman", serif;
-    font-size: clamp(13px, 1.3vw, 16px);
-
-    text-align: center;
-    line-height: 1.5;
-
-    background: transparent;
-    border: none;
-    box-shadow: none;
-
-    transform: none;
-}
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 600px) {
-
-    .birthday-gallery {
-        padding: 50px 10px;
-    }
-
-    .photo-gallery {
-        width: 94%;
-        min-height: auto;
-        padding: 65px 12px 35px;
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px 12px;
-    }
-
-    .memory-card {
-        width: 100%;
-    }
-
-    .memory-four {
-        grid-column: 1 / -1;
-        width: min(90%, 350px);
-    }
-
-    .photo-one {
-        width: 125px;
-        height: 125px;
-    }
-
-    .photo-two {
-        width: 140px;
-        height: 110px;
-    }
-
-   .photo-three {
-    width: 120px;
-    height: 120px;
-}
-
-    .photo-four {
-        width: 210px;
-        height: 150px;
-    }
-
-    .scrapbook-note {
-        width: 96%;
-        font-size: 12px;
-        padding: 9px;
-    }
-
-    .planet-saturn {
-        font-size: 35px;
-        right: 15px;
-    }
-
-    .planet-earth {
-        font-size: 28px;
-    }
-
-    .astronaut-float {
-        font-size: 32px;
-    }
-
-    .little-ufo {
-        font-size: 27px;
-    }
-
-    .alien-peek {
-        font-size: 30px;
-        right: 8px;
-    }
-}
-
-
-/* GALACTIC LETTER INTRO */
-
-.letter-intro {
-    position: relative;
-    width: min(700px, 88%);
-    box-sizing: border-box;
-    margin: 35px auto 65px;
-    padding: 55px 35px;
-    text-align: center;
-    color: white;
-
-    background:
-        radial-gradient(circle at 50% 20%, #48317c, transparent 65%),
-        linear-gradient(145deg, #10152f, #211744);
-
-    border: 1px solid rgba(200, 180, 255, 0.5);
-    border-radius: 18px;
-    box-shadow: 0 0 35px rgba(150, 120, 255, 0.25);
-}
-
-.intro-stars {
-    color: #e2c8ff;
-    font-size: 24px;
-    letter-spacing: 10px;
-    margin-bottom: 25px;
-}
-
-.intro-label {
-    color: #d5b9ff;
-    letter-spacing: 4px;
-    font-size: 12px;
-    margin-bottom: 20px;
-}
-
-.letter-intro h2 {
-    font-family: Georgia, serif;
-    font-size: clamp(25px, 4vw, 38px);
-    margin-bottom: 20px;
-}
-
-.letter-intro p {
-    line-height: 1.8;
-}
-
-.view-letter-btn {
-    margin-top: 30px;
-    padding: 15px 30px;
-    border: 1px solid #d9c3ff;
-    border-radius: 30px;
-    background: linear-gradient(135deg, #7253a8, #38265f);
-    color: white;
-    font-size: 14px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.view-letter-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 25px #b99aff;
-}
-
-/* LETTER OVERLAY */
-
-.letter-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    overflow-y: auto;
-    padding: 45px 15px;
-    box-sizing: border-box;
-    justify-content: center;
-    align-items: flex-start;
-
-    background: rgba(3, 4, 17, 0.94);
-    backdrop-filter: blur(10px);
-}
-
-/* VINTAGE PARCHMENT */
-
-.galactic-letter {
-    position: relative;
-    width: min(780px, 95%);
-    box-sizing: border-box;
-    margin: 20px auto;
-    padding: 55px;
-
-    color: #49345e;
-    background:
-        radial-gradient(ellipse at top left, #fff9e9, transparent 65%),
-        linear-gradient(135deg, #f3e4c4, #fff8e8, #e9d7b5);
-
-    border: 2px solid #b99a64;
-    outline: 1px solid #b99a64;
-    outline-offset: 5px;
-
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-
-    font-family: "Segoe Print", "Comic Sans MS", cursive;
-    line-height: 1.9;
-}
-
-.letter-content {
-    width: 100%;
-}
-
-.letter-stars {
-    text-align: center;
-    color: #98713c;
-    letter-spacing: 10px;
-    font-size: 20px;
-    margin: 10px 0 20px;
-}
-
-.letter-label {
-    text-align: center;
-    font-family: Georgia, serif;
-    font-size: 15px;
-    letter-spacing: 3px;
-    color: #80623c;
-    margin-bottom: 20px;
-}
-
-.galactic-letter h2 {
-    font-family: Georgia, serif;
-    text-align: center;
-    font-size: clamp(22px, 3vw, 30px);
-    margin: 25px 0;
-    color: #49345e;
-}
-
-.galactic-letter h3 {
-    font-family: Georgia, serif;
-    color: #70502e;
-    text-align: center;
-    margin: 25px 0;
-}
-
-.galactic-letter p {
-    margin-bottom: 20px;
-}
-
-.galactic-letter li {
-    margin: 12px 0;
-}
-
-.galactic-letter hr {
-    border: none;
-    border-top: 1px solid #b99a64;
-    margin: 22px 0;
-}
-
-/* CLOSE BUTTON */
-
-.close-letter-btn {
-    position: sticky;
-    top: 0;
-    float: right;
-    width: 38px;
-    height: 38px;
-    border: 1px solid #98713c;
-    border-radius: 50%;
-    background: #f3e4c4;
-    color: #49345e;
-    font-size: 19px;
-    cursor: pointer;
-    z-index: 5;
-}
-
-/* LANGUAGE SWITCH */
-
-.language-switch {
-    display: block;
-    margin: 35px auto 5px;
-    padding: 13px 25px;
-    border: 1px solid #98713c;
-    border-radius: 25px;
-    background: #49345e;
-    color: #fff8e8;
-    font-size: 14px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.language-switch:hover {
-    background: #70502e;
-    box-shadow: 0 0 15px rgba(152, 113, 60, 0.5);
-}
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 600px) {
-
-    .letter-intro {
-        padding: 40px 20px;
-    }
-
-    .galactic-letter {
-        width: 95%;
-        padding: 35px 22px;
-        font-size: 14px;
-    }
-
-    .letter-label {
-        letter-spacing: 2px;
-        font-size: 11px;
-    }
-
-    .letter-stars {
-        letter-spacing: 5px;
-    }
-
-    .language-switch {
-        font-size: 12px;
-    }
-}
-
-/* HORIZONTAL SLIDER NAVIGATION ARROWS */
-
-.slide-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 20;
-    width: 48px;
-    height: 48px;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.12);
-    color: white;
-    font-size: 25px;
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-    transition: 0.3s ease;
-}
-
-.slide-arrow:hover {
-    background: rgba(255, 255, 255, 0.3);
-    box-shadow: 0 0 18px #c9a7ff;
-}
-
-.next-arrow {
-    right: 22px;
-}
-
-.previous-arrow {
-    left: 22px;
-}
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 600px) {
-    .birthday-gallery {
-        padding: 65px 15px;
-    }
-
-    .photo-frame {
-        width: min(85%, 300px);
-    }
-
-    .photo-one,
-    .photo-three {
-        margin-left: 2%;
-    }
-
-    .photo-two,
-    .photo-four {
-        margin-right: 2%;
-    }
-
-    .note-one,
-    .note-two {
-        align-self: center;
-        margin: 0;
-    }
-}
-.final-caption-box {
-    width: max-content;
-    max-width: 95%;
-    box-sizing: border-box;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.final-caption-box p {
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-.loading-dots {
-    display: inline-block;
-    width: 17px;
-    height: 17px;
-    border: 3px dotted #9b7955;
-    border-radius: 50%;
-    animation: loadingSpin 1.2s linear infinite;
-    flex-shrink: 0;
-}
-
-@keyframes loadingSpin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-/* FINAL CAPTION BOX — WIDTH FIX */
-
-.final-caption-box {
-    width: max-content !important;
-    max-width: none !important;
-    margin: 20px auto !important;
-    box-sizing: border-box;
-}
-
-.final-caption-box p {
-    display: block !important;
-    white-space: nowrap !important;
-}
-
-.loading-dots {
-    vertical-align: middle;
-}
-
-/* COSMIC GALLERY DECORATIONS */
-
-.space-decoration {
-    position: absolute;
-    z-index: 3;
-    pointer-events: none;
-    animation: cosmic-float 4s ease-in-out infinite;
-}
-
-/* PLANETS */
-
-.planet-saturn {
-    top: 25px;
-    left: 25px;
-    font-size: 32px;
-}
-
-.planet-earth {
-    top: 180px;
-    right: 15px;
-    font-size: 27px;
-}
-
-.planet-moon {
-    bottom: 100px;
-    left: 15px;
-    font-size: 25px;
-}
-
-/* ALIEN */
-
-.alien-peek {
-    top: 45%;
-    right: 8px;
-    font-size: 28px;
-}
-
-.alien-peek span {
-    display: block;
-    font-size: 10px;
-    color: #d9c7ff;
-}
-
-/* ASTRONAUT AND UFO */
-
-.astronaut-float {
-    bottom: 20px;
-    right: 35px;
-    font-size: 28px;
-}
-
-.little-ufo {
-    top: 12px;
-    right: 90px;
-    font-size: 27px;
-}
-
-/* FLOATING ANIMATION */
-
-@keyframes cosmic-float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-9px);
-    }
-}
-
-
-/* ZORBY COSMIC NEXT PORTAL */
-
-.zorby-next-portal {
-    display: none;
-    position: absolute;
-    right: 8%;
-    bottom: 9%;
-    width: 58px;
-    height: 58px;
-    border: 2px solid rgba(101, 223, 255, 0.9);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(54, 223, 255, 0.35), rgba(70, 40, 150, 0.65));
-    color: white;
-    font-size: 25px;
-    cursor: pointer;
-    box-shadow: 0 0 12px #36dfff, 0 0 28px rgba(168, 85, 247, 0.75);
-    align-items: center;
-    justify-content: center;
-    animation: portalFloat 2.5s ease-in-out infinite;
-    z-index: 20;
-}
-
-.zorby-next-portal:hover {
-    filter: brightness(1.3);
-}
-
-@keyframes portalFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-}
-
-
-/* BIRTHDAY MUSIC BUTTON */
-
-.music-toggle {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 1px solid #a98bff;
-    background: rgba(35, 20, 80, 0.85);
-    color: #ffffff;
-    font-size: 23px;
-    cursor: pointer;
-    box-shadow: 0 0 12px #9b70ff,
-                0 0 25px rgba(155, 112, 255, 0.6);
-    z-index: 9999;
-    display: none;
-    transition: 0.3s ease;
-}
-
-.music-toggle:hover {
-    transform: scale(1.12);
-    box-shadow: 0 0 18px #c5aaff,
-                0 0 32px #9b70ff;
-}
-
-
-</style>
+    </style>
 </head>
 
 <body>
 
-    <!-- Loading Screen -->
+    <div class="universe"></div>
+    <div class="stars"></div>
+    <div class="shooting-star"></div>
+    <div class="planet"></div>
 
-    <div class="loading-screen" id="loading">
+    <main class="container">
 
-        <div class="particles">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-</div>
+        <!-- WELCOME SECTION -->
 
-<div class="wormhole"></div>
+        <section class="welcome">
 
-        <p class="message"><b>*WELCOME TO ALIEN WORLD*<b><br>
-    Your journey into my hypothetical world
-    but of my own thoughts begins here.
-</p>
-<div class="progress-container">
-    <div class="progress-bar" id="progressBar"></div>
-</div>
-    </div>
+            <p>✦ DISCOVER THE UNKNOWN ✦</p>
 
-    <!-- Actual Second Webpage -->
+            <h1>WELCOME TO</h1>
 
-    <div class="main-page" id="mainPage">
-<!-- MAIN PAGE FLOATING STARS -->
+            <h2>ALIEN WORLD</h2>
 
-<div class="space-stars">
-    <span></span><span></span><span></span>
-    <span></span><span></span><span></span>
-    <span></span><span></span><span></span>
-    <span></span><span></span><span></span>
-</div>
+            <div class="description">
+                Beyond the stars, beyond imagination.
+                <br>
+                A mysterious universe is waiting for you.
+            </div>
 
-<!-- MINDORA character -->
+        </section>
 
-<!-- MINDORA CHARACTER -->
 
-<div class="mindora" id="mindora">
+       <!-- LOGIN SECTION -->
 
-    <img
-        src="Smiling Robot UFO Sticker.png"
-        alt="Mindora"
-        class="mindora-image"
-    >
+<section class="login-box">
 
-</div>
-<div class="mindora-text">
-    <h2>Hi, Explorer! I'm Mindora.</h2>
+    <h2>ENTER PORTAL</h2>
 
-    <p>
-        Welcome to Alien World — a universe inspired by
-        my creator's thoughts, ideas, and imagination.
-    </p>
+    <p>Your journey into another world begins here.</p>
 
-    <p>Let's explore!</p>
-<button class="enter-button" onclick="enterDimension()">
-    ENTER SECRET DIMENSION ✨
-</button>
+    <form id="loginForm">
 
-    </div>
-<!-- SECRET DIMENSION -->
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email address"
+            required
+        >
 
-<div class="secret-dimension" id="secretDimension" style="display: none;">
-
-    <h1>SECRET DIMENSION</h1>
-
-    <p class="dimension-subtitle">
-        Beyond imagination, a universe of mysteries awaits...
-    </p>
-
-    <div class="portal-container">
-
-        <div class="portal"> 
-    <h2>Crystal Forest</h2>
-    <p>Discover the glowing forest</p>
-
-    <button class="explore-button" onclick="openWorld('crystalForest')">
-        EXPLORE ✦
-    </button>
-</div>
-       <div class="portal">
-    <h2>Lost Ocean</h2>
-    <p>Explore the unknown waters</p>
-
-    <button class="explore-button" onclick="openWorld('lostOcean')">
-        EXPLORE ✦
-    </button>
-</div>
-        <div class="portal">
-    <h2>Forgotten Lab</h2>
-    <p>Uncover abandoned secrets</p>
-
-    <button class="explore-button" onclick="openWorld('forgottenLab')">
-        EXPLORE ✦
-    </button>
-</div>
-        <div class="portal">
-            <h2>Sky Islands</h2>
-            <p>Explore floating worlds</p>
-        </div>
-
-        <div class="portal">
-            <h2>Ancient Temple</h2>
-            <p>Discover an ancient mystery</p>
-        </div>
-<!-- SIRIUS PORTAL -->
-
-<div class="portal">
-    <h2>✨ Sirius</h2>
-    <p>Explore the lost star</p>
-
-    <button class="explore-button"
-        onclick="openWorld('sirius')">
-        EXPLORE ✦
-    </button>
-</div>
-</div>
-</div>
-
- 
-
-    </div>
-<!-- CRYSTAL FOREST WORLD -->
-
-<div class="world-screen" id="crystalForest" style="display: none;">
-<div class="magic-particles">
-    <span>✦</span>
-    <span>✧</span>
-    <span>✦</span>
-    <span>✧</span>
-    <span>✦</span>
-    <span>✧</span>
-    <span>✦</span>
-    <span>✧</span>
-</div>
-
-    <h1>💎 CRYSTAL FOREST</h1>
-
-    <p>Welcome to the glowing forest...</p>
-<div class="crystal-container">
-
-    <div class="crystal" onclick="discoverCrystal(1)">
-        💎
-        <p>Crystal of Light</p>
-    </div>
-
-    <div class="crystal" onclick="discoverCrystal(2)">
-        🔮
-        <p>Crystal of Dreams</p>
-    </div>
-
-    <div class="crystal" onclick="discoverCrystal(3)">
-        ✨
-        <p>Crystal of Mystery</p>
-    </div>
-
-</div>
-
-<div class="crystal-popup" id="crystalPopup">
-
-    <div class="popup-content">
-
-        <span class="popup-icon" id="popupIcon">💎</span>
-
-        <h2 id="popupTitle">Crystal Discovered!</h2>
-
-        <p id="crystalMessage"></p>
-
-        <button onclick="closeCrystalPopup()">
-            CONTINUE EXPLORING ✦
+        <button type="submit">
+            ENTER THE UNKNOWN
         </button>
 
-    </div>
+    </form>
 
-</div>
+    <div id="message"></div>
 
-    <button onclick="backToDimension()">
-        ← BACK TO SECRET DIMENSION
-    </button>
-
-</div>
-<!-- LOST OCEAN WORLD -->
-
-<div class="world-screen ocean-screen" id="lostOcean" style="display: none;">
-
-    <h1>🌊 LOST OCEAN</h1>
-
-    <p>Welcome to the mysterious underwater civilization...</p>
-
-    <div class="ocean-container">
-
-        <div class="ocean-item" onclick="discoverOcean(1)">
-            🐠
-            <p>Neon Guardian</p>
-        </div>
-
-        <div class="ocean-item" onclick="discoverOcean(2)">
-            🐚
-            <p>Ancient Shell</p>
-        </div>
-
-        <div class="ocean-item" onclick="discoverOcean(3)">
-            🪸
-            <p>Coral of Secrets</p>
-        </div>
-
-    </div>
-
-    <div class="crystal-popup" id="oceanPopup">
-
-        <div class="popup-content">
-
-            <span class="popup-icon" id="oceanIcon">🐠</span>
-
-            <h2 id="oceanTitle">Discovery!</h2>
-
-            <p id="oceanMessage"></p>
-
-            <button onclick="closeOceanPopup()">
-                CONTINUE EXPLORING ✦
-            </button>
-
-        </div>
-
-    </div>
-
-    <button onclick="backFromOcean()">
-        ← BACK TO SECRET DIMENSION
-    </button>
-
-</div>
-<!-- FORGOTTEN LAB WORLD -->
-
-<div class="world-screen lab-screen" id="forgottenLab" style="display: none;">
-
-    <h1>🔬 FORGOTTEN LAB</h1>
-
-    <p>Welcome to an abandoned laboratory where forgotten experiments await...</p>
-
-    <div class="lab-container">
-
-        <div class="lab-item" onclick="discoverLab(1)">
-            🧪
-            <p>Hologram Console</p>
-        </div>
-
-        <div class="lab-item" onclick="discoverLab(2)">
-            💠
-            <p>Memory Core</p>
-        </div>
-
-        <div class="lab-item" onclick="discoverLab(3)">
-            📁
-            <p>Sealed Research File</p>
-        </div>
-
-    </div>
-
-    <div class="crystal-popup" id="labPopup">
-
-        <div class="popup-content">
-
-            <span class="popup-icon" id="labIcon">🧪</span>
-
-            <h2 id="labTitle">Discovery!</h2>
-
-            <p id="labMessage"></p>
-
-            <button onclick="closeLabPopup()">
-                CONTINUE EXPLORING ✦
-            </button>
-
-        </div>
-
-    </div>
-
-    <button onclick="backFromLab()">
-        ← BACK TO SECRET DIMENSION
-    </button>
-
-</div>
-<!-- SIRIUS WORLD -->
-
-<div class="world-screen sirius-screen"
-     id="sirius" style="display: none;">
-
-    <h1>✨ SIRIUS COMMUNICATION PORTAL</h1>
-
-    <p>Greetings, visitor from Earth.</p>
-    <p>Identify yourself before receiving our transmission.</p>
-
-    <div class="sirius-form">
-
-        <h2>🌌 VISITOR IDENTIFICATION</h2>
-
-        <form id="siriusForm" method="POST">
-
-            <label for="visitorName">Your Name</label>
-            <input type="text" id="visitorName"
-                   placeholder="Enter your name" required>
-
-            <label for="visitorDOB">Date of Birth</label>
-            <input type="date" id="visitorDOB" required>
-
-           <br> <button type="submit">TRANSMIT DETAILS ✦</button>
-
-        </form>
-
-    </div>
-
-    <button class="enter-button"
-            onclick="backFromSirius()">
-        ← BACK TO SECRET DIMENSION
-    </button>
-
-</div>  
-<!-- HAPPY NEW YEAR PAGE -->
-
-<div class="world-screen newyear-screen"
-     id="newyear" style="display: none;">
-<div class="firework" style="top: 20%; left: 20%;"></div>
-
-<div class="firework" style="top: 30%; left: 75%; animation-delay: 0.7s;"></div>
-
-<div class="firework" style="top: 65%; left: 45%; animation-delay: 1.2s;"></div>
-
-<div class="firework" style="top: 15%; left: 55%; animation-delay: 1.5s;"></div>
-
-<div class="firework" style="top: 75%; left: 85%; animation-delay: 0.4s;"></div>
-
-    <h1>🎆 HAPPY NEW YEAR 🎆</h1>
-
-    <h2>2027</h2>
-
-    <p>A new year. A new journey.</p>
-    <p>A universe of possibilities awaits you!</p>
-
-    <button class="enter-button"
-            onclick="backFromNewYear()">
-        ← RETURN TO SIRIUS
-    </button>
-
-</div>
-<!-- SPECIAL BIRTHDAY PAGE -->
-
-<div class="birthday-scene" id="birthdayScene">
-
-    <!-- Floating particles -->
-    <div class="birthday-particles">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-
-    <!-- Sirius constellation -->
-    <svg class="sirius-constellation"
-         viewBox="0 0 420 260"
-         xmlns="http://www.w3.org/2000/svg">
-
-        <g stroke="#65dfff" stroke-width="1.5"
-           opacity="0.7" fill="none">
-            <path d="M65 65 L145 105 L220 55 L300 100 L355 45"/>
-            <path d="M145 105 L180 190 L270 175 L300 100"/>
-        </g>
-
-        <g fill="#d8faff">
-            <circle cx="65" cy="65" r="4"/>
-            <circle cx="145" cy="105" r="5"/>
-            <circle cx="220" cy="55" r="4"/>
-            <circle cx="300" cy="100" r="4"/>
-            <circle cx="355" cy="45" r="4"/>
-            <circle cx="180" cy="190" r="4"/>
-            <circle cx="270" cy="175" r="4"/>
-        </g>
-
-        <circle cx="145" cy="105" r="13"
-                fill="#53dfff" opacity="0.18"/>
-        <circle cx="145" cy="105" r="7"
-                fill="white"/>
-    </svg>
-<!-- COSMIC ZORBY -->
-
-<div class="zorby-entrance">
-    <img
-    src="images/Cosmic Zorby’s Galactic Birthday Adventure.png"
-    alt="Cosmic Zorby"
-    class="zorby-character"
-    onerror="this.style.border='3px solid red'; this.alt='IMAGE NOT FOUND';"
->
-</div>
-<!-- BIRTHDAY REVEAL -->
-
-<div class="birthday-reveal" id="birthdayReveal">
-    <h1>✦ HAPPY BIRTHDAY SIRIUS! ✦</h1>
-</div>
-
-<!-- ZORBY DIALOGUE BOX -->
-
-<div class="zorby-dialogue">
-    <p id="zorbyText"></p>
-</div>
-
-<!-- ZORBY NEXT PORTAL BUTTON -->
-
-<button class="zorby-next-portal"
-        id="zorbyNextButton"
-        onclick="openBirthdayPage()">
-    ✦ →
-</button>
-
-</div>
-<!-- NEW BIRTHDAY CELEBRATION PAGE -->
-
-<div class="birthday-page" id="birthdayPage">
-
-<!-- BIRTHDAY BACKGROUND MUSIC -->
-
-<audio id="birthdayMusic" loop>
-    <source src="images/delosound-happy-birthday-266285.mp3" type="audio/mpeg">
-</audio>
-
-<button id="musicToggle"
-        class="music-toggle"
-        onclick="toggleBirthdayMusic()">
-    ♫
-</button>
-
-<!-- HORIZONTAL BIRTHDAY SLIDER -->
-
-<div class="birthday-slider" id="birthdaySlider">
-    <!-- Birthday Hero Section -->
-
-    <section class="birthday-hero">
-
-        <div class="birthday-fireworks" id="birthdayFireworks">
-
-    <div class="firework burst-one"></div>
-    <div class="firework burst-two"></div>
-    <div class="firework burst-three"></div>
-
-</div>
-
-        <h1>✦ HAPPY BIRTHDAY, SIRIUS! ✦</h1>
-
-        <p>A special celebration in this little corner of the universe...</p>
-<div class="birthday-cake">
-    <div class="cake-candles">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-
-    <div class="cake-top"></div>
-    <div class="cake-middle"></div>
-    <div class="cake-bottom"></div>
-    <div class="cake-plate"></div>
-</div>
-
-<!-- BACK TO SIRIUS FORM -->
-
-<button class="slide-arrow previous-arrow"
-        onclick="backToSiriusForm()">
-    &#10094;
-</button>
-
-<!-- NEXT PAGE ARROW -->
-
-<button class="slide-arrow next-arrow"
-        onclick="showBirthdaySlide(1)">
-    &#10095;
-</button>
-
-    </section>
-
-<!-- PHOTO GALLERY SECTION -->
-
-<section class="birthday-gallery" id="birthdayGallery">
-
-    <!-- PREVIOUS PAGE ARROW -->
-
-    <button class="slide-arrow previous-arrow"
-            onclick="showBirthdaySlide(0)">
-        &#10094;
-    </button>
-
-
-<!-- GALACTIC LETTER INTRO -->
-
-<div class="letter-intro" id="letterIntro">
-
-    <div class="intro-stars">✦ · ⋆ · ✧ · ✦</div>
-
-    <p class="intro-label">INCOMING GALACTIC TRANSMISSION</p>
-
-    <h2>A Special Message for Sirius</h2>
-
-    <p>
-        An official correspondence has arrived
-        from somewhere beyond the Milky Way.
+    <p style="margin-top:15px;">
+        By submitting, you agree to share your email with Alien World.
     </p>
 
-    <button class="view-letter-btn" onclick="openGalacticLetter()">
-        ✉ VIEW LETTER
-    </button>
-
-</div>
-
-<!-- LETTER OVERLAY -->
-
-<div class="letter-overlay" id="letterOverlay">
-
-    <div class="galactic-letter">
-
-        <button class="close-letter-btn"
-                onclick="closeGalacticLetter()">
-            ✕
-        </button>
-
-        <div class="letter-content" id="letterContent">
-
-            
-<!-- ENGLISH VERSION -->
-
-<div id="englishLetter">
-
-    <div class="letter-stars">✦ · ✧ · ⋆ · ✦</div>
-
-    <p class="letter-label">GALACTIC POSTAL AUTHORITY</p>
-
-    <p><i>Intergalactic Correspondence Division</i></p>
-    <p>Transmission No. GPA–001–S</p>
-
-    <hr>
-
-    <p><b>TO:</b> Sirius</p>
-    <p><b>LOCATION:</b> Planet Earth</p>
-    <p><b>CLASSIFICATION:</b> Exceptionally Unusual Human</p>
-
-    <hr>
-
-    <h2>SUBJECT: An Official Notice Regarding a Rather Extraordinary Earthling</h2>
-
-    <p>Greetings, Earthling!</p>
-
-    <p>
-        After reviewing countless planets, civilisations and life forms across the known universe, our postal department has come across an individual who deserves a special mention in our intergalactic records.
-    </p>
-
-    <p>That individual is you, Sirius.</p>
-
-    <p>Our observations have revealed some rather interesting findings:</p>
-
-    <ul>
-        <li>An extraordinary ability to produce questions faster than our research computers can process them.</li>
-        <li>An unpredictable personality with more plot twists than an entire galaxy.</li>
-        <li>A seemingly endless supply of curiosity, leaving even our most advanced scientists confused.</li>
-    </ul>
-
-    <p>However, our investigation has uncovered something beyond scientific explanation.</p>
-
-    <p>
-        You are genuinely one of those rare individuals who don't even realise how much goodness they carry.
-    </p>
-
-    <p>
-        A true gentleman with a patient heart, always willing to listen to my creator's endless random conversations and silly questions. A little funny, perhaps, but someone with so much potential waiting to be discovered.
-    </p>
-
-    <p>
-        And honestly, my creator does not simply wish you good luck. Instead, my creator insists that luck should find its way to you, because someone as special as you deserves all the good things life has to offer.
-    </p>
-
-    <p>
-        Never underestimate yourself. My creator hopes you achieve everything you dream of and always have reasons to smile. And one special request from my creator: stay just the way you are.
-    </p>
-
-    <p>
-        According to our archives, you are a one-of-a-kind specimen, worthy of preservation in the rarest collections of the universe.
-    </p>
-
-    <p>There is also an important clarification to be included in this transmission.</p>
-
-    <p>
-        My creator has never expected anything from you. The appreciation expressed here comes simply from who you are, without conditions or expectations.
-    </p>
-
-    <p>
-        Some species are remembered not because of extraordinary achievements, but simply because of the people they meet and the impression they leave behind. And apparently, you belong to that category.
-    </p>
-
-    <p>One final message has been attached to this transmission.</p>
-
-    <p>
-        My creator wishes to apologise for everything that may have been done but should not have been. Not everything always goes as intended, but this apology is sincere.
-    </p>
-
-    <p>
-        So, on behalf of the Galactic Postal Authority and several mildly confused alien researchers, we wish you a very happy birthday!
-    </p>
-
-    <p>
-        May your next journey around the Sun bring new discoveries, unexpected adventures and plenty of reasons to keep being wonderfully unusual.
-    </p>
-
-    <h3>TRANSMISSION COMPLETE.</h3>
-
-    <p><i>With intergalactic regards,</i></p>
-    <h3>THE GALACTIC POSTAL AUTHORITY</h3>
-    <p><i>Somewhere beyond the Milky Way</i></p>
-
-    <p><b>P.S.</b> Please continue being curious. Our research department is still trying to find answers to your questions.</p>
-
-    <div class="letter-stars">⋆ · ✧ · ✦ · ⋆</div>
-
-</div>
-
-
-<!-- HINGLISH VERSION -->
-
-<div id="hinglishLetter" style="display: none;">
-
-    <div class="letter-stars">✦ · ✧ · ⋆ · ✦</div>
-
-    <p class="letter-label">GALACTIC POSTAL AUTHORITY</p>
-
-    <p><i>Intergalactic Correspondence Division</i></p>
-    <p>Transmission No. GPA–001–S</p>
-
-    <hr>
-
-    <p><b>TO:</b> Sirius</p>
-    <p><b>LOCATION:</b> Planet Earth</p>
-    <p><b>CLASSIFICATION:</b> Universe ka Ek Anokha Insaan</p>
-
-    <hr>
-
-    <h2>SUBJECT: Ek Bahut Hi Khaas Earthling Ke Baare Mein Official Notice</h2>
-
-    <p>Greetings, Earthling!</p>
-
-    <p>
-        Jaane-maane universe ke countless planets, civilisations aur life forms ko observe karne ke baad, hamare postal department ko ek aisa individual mila hai jo hamare intergalactic records mein special mention deserve karta hai.
-    </p>
-
-    <p>Woh individual koi aur nahi, tum ho, Sirius.</p>
-
-    <p>Hamari observations mein kuch kaafi interesting findings saamne aayi hain:</p>
-
-    <ul>
-        <li>Questions poochhne ki extraordinary ability, itni fast ki hamare research computers bhi unke answers process nahi kar paate.</li>
-        <li>Ek unpredictable personality, jismein poori galaxy se bhi zyada plot twists hain.</li>
-        <li>Curiosity ka ek seemingly endless supply, jo hamare most advanced scientists ko bhi confused kar deti hai.</li>
-    </ul>
-
-    <p>However, hamari investigation mein kuch aisa saamne aaya hai jo science se bhi explain nahi kiya ja sakta.</p>
-
-    <p>
-        Tum sach mein un rare individuals mein se ho jinhe khud bhi realise nahi hota ki unke andar kitni goodness hai.
-    </p>
-
-    <p>
-        Ek true gentleman, jiska heart patient hai, aur jo hamesha meri creator ki endless random conversations aur silly questions sunne ke liye ready rehta hai. Thode funny zaroor ho, lekin tumhare andar discover hone ke liye bahut saara potential hai.
-    </p>
-
-    <p>
-        Aur honestly, meri creator tumhare liye sirf good luck wish nahi karti. Balki meri creator insist karti hai ki luck khud tum tak apna raasta dhoondh kar aaye, kyunki tum jaise special person ko life ki saari achhi cheezein milni chahiye.
-    </p>
-
-    <p>
-        Kabhi khud ko underestimate mat karna. Meri creator hope karti hai ki tum apne saare dreams achieve karo aur tumhare paas hamesha smile karne ki wajah ho. Aur meri creator ki ek special request hai: bas hamesha aise hi rehna jaise tum ho.
-    </p>
-
-    <p>
-        Hamare archives ke according, tum ek one-of-a-kind specimen ho, jise universe ke rarest collections mein preserve kiya jaana chahiye.
-    </p>
-
-    <p>Is transmission mein ek important clarification bhi include karni hai.</p>
-
-    <p>
-        Meri creator ne tumse kabhi kuch expect nahi kiya. Yahan express ki gayi appreciation sirf tumhare hone ki wajah se hai, bina kisi condition ya expectation ke.
-    </p>
-
-    <p>
-        Kuch species ko unki extraordinary achievements ke liye yaad nahi rakha jaata, balki un logon ke liye yaad rakha jaata hai jinse woh milte hain aur jo impression woh peeche chhod jaate hain. Aur apparently, tum bhi unhi mein se ek ho.
-    </p>
-
-    <p>Is transmission ke saath ek final message bhi attach kiya gaya hai.</p>
-
-    <p>
-        Meri creator un sabhi cheezon ke liye apologise karna chahti hai jo shayad ki gayi hon, lekin nahi ki jaani chahiye thi. Har cheez hamesha hamare plan ke according nahi hoti, lekin yeh apology genuinely dil se hai.
-    </p>
-
-    <p>
-        Toh, Galactic Postal Authority aur kuch mildly confused alien researchers ki taraf se, tumhe bahut bahut happy birthday!
-    </p>
-
-    <p>
-        Tumhari Sun ke around agli journey naye discoveries, unexpected adventures aur wonderfully unusual bane rehne ki bahut saari wajah lekar aaye.
-    </p>
-
-    <h3>TRANSMISSION COMPLETE.</h3>
-
-    <p><i>With intergalactic regards,</i></p>
-    <h3>THE GALACTIC POSTAL AUTHORITY</h3>
-    <p><i>Milky Way se kahin door</i></p>
-
-    <p>
-        <b>P.S.</b> Please curious rehna. Hamara research department abhi bhi tumhare questions ke answers dhoondhne ki koshish kar raha hai.
-    </p>
-
-    <div class="letter-stars">⋆ · ✧ · ✦ · ⋆</div>
-
-</div>
-
-
-        </div>
-
-        <button class="language-switch"
-                id="languageSwitch"
-                onclick="toggleLetterLanguage()">
-            English → Hinglish
-        </button>
-
-    </div>
-
-</div>
-    <div class="photo-gallery">
-
-<!-- COSMIC DECORATIONS -->
-
-<div class="space-decoration planet-saturn">🪐</div>
-
-<div class="space-decoration planet-earth">🌎</div>
-
-<div class="space-decoration planet-moon">🌙</div>
-
-<div class="space-decoration alien-peek">
-    👽
-    <span>Earthling spotted!</span>
-</div>
-
-<div class="space-decoration astronaut-float">👨‍🚀</div>
-
-<div class="space-decoration little-ufo">🛸</div>
-      
-<!-- PHOTO 1 -->
-<div class="memory-card memory-one">
-
-    <div class="photo-frame photo-one">
-        <img src="D:\Vaishnavi\images\Sai\sai\images\m.png"
-             alt="Birthday memory 1">
-    </div>
-
-    <p class="scrapbook-note">✦ A star in his own universe.</p>
-    <p class="scrapbook-note">One of a kind, always.</p>
-    <p class="scrapbook-note">Certified Questionmaker of the Universe.</p>
-
-</div>
-
-<!-- PHOTO 2 -->
-<div class="memory-card memory-two">
-
-    <div class="photo-frame photo-two">
-        <img src="D:\Vaishnavi\images\Sai\sai\images\n.jpg"
-             alt="Birthday memory 2">
-    </div>
-
-    <p class="scrapbook-note">Limited edition. No replacement available.</p>
-    <p class="scrapbook-note">Zero gravity, maximum drama.</p>
-    <p class="scrapbook-note">Mission impossible: Make him stop asking why.</p>
-
-</div>
-<!-- PHOTO 3 + CAPTIONS + PHOTO 4 -->
-<div class="memory-three-four-layout">
-
-    <!-- PHOTO 3 -->
-    <div class="photo-frame photo-three">
-        <img src="D:\Vaishnavi\images\Sai\sai\images\o.jpg"
-             alt="Birthday memory 3">
-    </div>
-
-    <!-- SIX CAPTIONS -->
-    <div class="photo-captions">
-
-        <p class="scrapbook-note">Earth's unofficial alien ambassador.</p>
-        <p class="scrapbook-note">Too many questions, not enough galaxies.</p>
-        <p class="scrapbook-note">Asks questions even Google can't answer.</p>
-        <p class="scrapbook-note">The galaxy's most wanted question asker.</p>
-        <p class="scrapbook-note">Classmate by relation, but brother by my side.</p>
-        <p class="scrapbook-note">One of the rarest species I've ever encountered.</p>
-
-    </div>
-
-    <!-- GROUP PHOTO -->
-    <div class="memory-four">
-        <div class="photo-frame photo-four">
-            <img src="D:\Vaishnavi\images\Sai\sai\images\p.jpg"
-                 alt="Birthday group photo">
-        </div>
-    </div>
-
-</div>
-<!-- FINAL CAPTION BOX -->
-<div class="final-caption-box">
-    <p>
-        One human, unlimited plot twists. Currently buffering
-        <span class="loading-dots"></span>
-        please ask another question.
-    </p>
-</div>
-</div>
 </section>
+    </main>
 
-</div> <!-- END BIRTHDAY SLIDER -->
-
-</div> <!-- END BIRTHDAY PAGE -->
-
-</div>
-  <script>
-function enterDimension() {
-
-    // Hide Mindora's introduction
-    document.getElementById("mindora").style.display = "none";
-
-    document.querySelector(".mindora-text").style.display = "none";
-
-    // Show Secret Dimension
-    document.getElementById("secretDimension").style.display = "block";
-
-}
-function openWorld(worldId) {
-    document.getElementById("secretDimension").style.display = "none";
-    document.getElementById(worldId).style.display = "block";
-}
-
-function backToDimension() {
-    document.getElementById("crystalForest").style.display = "none";
-    document.getElementById("secretDimension").style.display = "block";
-}
-function discoverCrystal(number) {
-    let message = "";
-    let icon = "";
-    let title = "";
-
-    if (number === 1) {
-        icon = "💎";
-        title = "Crystal of Light";
-        message = "✨ The Crystal of Light holds the energy of an unknown star...";
-    }
-    else if (number === 2) {
-        icon = "🔮";
-        title = "Crystal of Dreams";
-        message = "🔮 The Crystal of Dreams contains memories from another dimension...";
-    }
-    else if (number === 3) {
-        icon = "✨";
-        title = "Crystal of Mystery";
-        message = "🌌 The Crystal of Mystery hides a secret waiting to be uncovered...";
-    }
-
-    document.getElementById("popupIcon").innerText = icon;
-    document.getElementById("popupTitle").innerText = title;
-    document.getElementById("crystalMessage").innerText = message;
-    document.getElementById("crystalPopup").style.display = "flex";
-}
-
-function closeCrystalPopup() {
-    document.getElementById("crystalPopup").style.display = "none";
-}      
-function discoverOcean(number) {
-
-    let icon = "";
-    let title = "";
-    let message = "";
-
-    if (number === 1) {
-        icon = "🐠";
-        title = "Neon Guardian";
-        message = "A mysterious guardian protects the secrets of the underwater city...";
-    }
-    else if (number === 2) {
-        icon = "🐚";
-        title = "Ancient Shell";
-        message = "This ancient shell carries a forgotten message from the ocean's past...";
-    }
-    else if (number === 3) {
-        icon = "🪸";
-        title = "Coral of Secrets";
-        message = "Hidden within this coral lies the memory of an unknown civilization...";
-    }
-
-    document.getElementById("oceanIcon").innerText = icon;
-    document.getElementById("oceanTitle").innerText = title;
-    document.getElementById("oceanMessage").innerText = message;
-
-    document.getElementById("oceanPopup").style.display = "flex";
-}
-
-function closeOceanPopup() {
-    document.getElementById("oceanPopup").style.display = "none";
-}
-
-function backFromOcean() {
-    document.getElementById("lostOcean").style.display = "none";
-    document.getElementById("secretDimension").style.display = "block";
-}
-/* FORGOTTEN LAB DISCOVERIES */
-
-function discoverLab(number) {
-
-    let icon = "";
-    let title = "";
-    let message = "";
-
-    if (number === 1) {
-        icon = "🧪";
-        title = "Hologram Console";
-        message = "A mysterious hologram reveals an experiment that was abandoned many years ago...";
-    }
-
-    else if (number === 2) {
-        icon = "💠";
-        title = "Memory Core";
-        message = "This glowing core contains fragments of memories from an unknown civilization...";
-    }
-
-    else if (number === 3) {
-        icon = "📁";
-        title = "Sealed Research File";
-        message = "A forgotten research file reveals the existence of an extraordinary discovery...";
-    }
-
-    document.getElementById("labIcon").innerText = icon;
-    document.getElementById("labTitle").innerText = title;
-    document.getElementById("labMessage").innerText = message;
-
-    document.getElementById("labPopup").style.display = "flex";
-}
-
-function closeLabPopup() {
-    document.getElementById("labPopup").style.display = "none";
-}
-
-function backFromLab() {
-    document.getElementById("forgottenLab").style.display = "none";
-    document.getElementById("secretDimension").style.display = "block";
-}
-function backFromSirius() {
-    document.getElementById("sirius").style.display = "none";
-    document.getElementById("secretDimension").style.display = "block";
-}
-function backFromNewYear() {
-
-    document.getElementById("newyear").style.display = "none";
-
-    document.getElementById("sirius").style.display = "block";
-
-}
-  setTimeout(function() {
-
-            document.getElementById("loading").style.display = "none";
-
-            document.getElementById("mainPage").style.display = "block";
-
-            document.body.style.overflow = "hidden";
-
-        }, 15000);
-document.getElementById("siriusForm").addEventListener("submit", function(event) {
 
-    event.preventDefault();
 
-    let name = document.getElementById("visitorName").value.trim().toLowerCase();
-    let dob = document.getElementById("visitorDOB").value;
+        
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    let acceptedNames = [
-        "anish",
-        "anish kahar",
-        "anish manoj kahar"
-    ];
+<script>
+    const SUPABASE_URL =
+        "https://dqlfewuufhciyeuefyyu.supabase.co";
 
-    let acceptedDates = [
-        "2010-12-31",
-        "2009-12-31"
-    ];
-
-    if (acceptedNames.includes(name) && acceptedDates.includes(dob)) {
-
-    document.getElementById("sirius").style.display = "none";
-
-    document.getElementById("birthdayScene").style.display = "block";
-
-    document.getElementById("birthdayScene").classList.add("active");
-// Let Zorby finish entering before he speaks
-setTimeout(zorbySpeak, 4000);
-
-} else {
-    document.getElementById("sirius").style.display = "none";
-document.getElementById("newyear").style.display = "flex";
-
-}
-});
-// ZORBY AUTOMATIC SPEECH SYSTEM
-
-const zorbyLines = [
-    "Greetings, wonderful visitor!",
-    "It's a pleasure to finally have you here.",
-    "Well..., it seems someone rather special has arrived in my galaxy.",
-    "Oh! Where are my manners? I haven't even introduced myself!",
-    "I'm Zorby, your intergalactic companion and the official guardian of this little corner of the universe.",
-    "And let me tell you something... my creator has made me for you!",
-    "And I must say, I've been looking forward to this visit!",
-    "Now, I have a tiny question for you... are you always this curious, or is it just my mysterious galaxy making you wonder?",
-    "Well, I suppose curiosity is the first step to discovering something extraordinary!",
-    "However, I must say, today's visit is quite different from the usual intergalactic adventures.",
-    "But before we proceed, I believe there's something wonderful waiting just for you!",
-    "Now, shall we discover what this little galaxy has prepared for you?",
-    "Well then, dear visitor... I believe it's time to reveal the real reason behind your visit!",
-    "Because today is not an ordinary day... there's something truly special waiting for you!",
-    "Well, I think I've kept you waiting long enough!",
-    "And now, it is my absolute pleasure to announce..."
-];
-let zorbyIndex = 0;
+    const SUPABASE_KEY =
+        "sb_publishable_bL4gjrZnXvICMB_e2GCLCw_m3fg5YgZ";
 
-function zorbySpeak() {
+    const db = supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
 
-   if (zorbyIndex >= zorbyLines.length) {
-    setTimeout(function () {
-        document.getElementById("birthdayScene").style.display = "none";
-        document.getElementById("birthdayPage").style.display = "block";
-window.scrollTo(0, 0);
-document.body.style.overflow = "auto";
-    }, 2000);
-    return;
-}
-    const sentence = zorbyLines[zorbyIndex];
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
 
-    document.getElementById("zorbyText").textContent = sentence;
+    form.addEventListener("submit", async function(event) {
 
-    const speech = new SpeechSynthesisUtterance(sentence);
+        event.preventDefault();
 
-    speech.rate = 1.08;
-    speech.pitch = 1.65;
-    speech.volume = 1;
+        const email = document.getElementById("email").value.trim();
 
-   speech.onend = function () {
-    zorbyIndex++;
+        message.textContent = "Connecting to Alien World...";
 
-    if (zorbyIndex === 1) {
-        document.getElementById("zorbyNextButton").style.display = "flex";
-    }
+        const { error } = await db
+            .from("visitor_emails")
+            .insert([{ email: email }]);
 
-    setTimeout(zorbySpeak, 1000);
-};
+        if (error) {
 
-    speechSynthesis.speak(speech);
-}   
+            console.error(error);
 
-// OPEN BIRTHDAY PAGE FROM ZORBY
+            message.textContent =
+                "Sorry! Something went wrong. Please try again.";
 
-function openBirthdayPage() {
+        } else {
 
-    // Stop Zorby's current speech
-    speechSynthesis.cancel();
+            message.textContent =
+    "Welcome, Explorer! Opening Alien World... 🚀";
 
-    // Hide Zorby's scene
-    document.getElementById("birthdayScene").style.display = "none";
+form.reset();
 
-    // Show the birthday page
-    document.getElementById("birthdayPage").style.display = "block";
+window.location.href = "welcome to alien world.html";
+        }
 
-    // Show the music button
-    document.getElementById("musicToggle").style.display = "block";
+    });
+</script>
 
-    // Start birthday music
-    const music = document.getElementById("birthdayMusic");
-
-music.play().then(function () {
-    document.getElementById("musicToggle").innerHTML = "♫";
-}).catch(function () {
-    document.getElementById("musicToggle").innerHTML = "▶";
-});
-    window.scrollTo(0, 0);
-    document.body.style.overflow = "auto";
-}
-/* BIRTHDAY SLIDER NAVIGATION */
-function showBirthdaySlide(index) {
-    const slider = document.getElementById("birthdaySlider");
-
-    slider.style.transform = "translateX(-" + (index * 50) + "%)";
-}
-
-/* BACK TO SIRIUS ENTRY FORM */
-
-function backToSiriusForm() {
-
-    // Stop and reset birthday music
-    const music = document.getElementById("birthdayMusic");
-    music.pause();
-    music.currentTime = 0;
-
-    // Hide music button
-    document.getElementById("musicToggle").style.display = "none";
-
-    document.getElementById("birthdayPage").style.display = "none";
-
-    document.getElementById("sirius").style.display = "block";
-
-    document.getElementById("birthdaySlider").style.transform = "translateX(0%)";
-
-    document.body.style.overflow = "auto";
-}
-
-/* GALACTIC LETTER CONTROLS */
-
-let isHinglish = false;
-
-function openGalacticLetter() {
-
-    const overlay = document.getElementById("letterOverlay");
-
-    document.body.appendChild(overlay);
-
-    overlay.style.display = "flex";
-}
-function closeGalacticLetter() {
-    document.getElementById("letterOverlay").style.display = "none";
-}
-
-function toggleLetterLanguage() {
-
-    const english = document.getElementById("englishLetter");
-    const hinglish = document.getElementById("hinglishLetter");
-    const button = document.getElementById("languageSwitch");
-
-    isHinglish = !isHinglish;
-
-
-    if (isHinglish) {
-        english.style.display = "none";
-        hinglish.style.display = "block";
-        button.textContent = "Hinglish → English";
-    } else {
-        english.style.display = "block";
-        hinglish.style.display = "none";
-        button.textContent = "English → Hinglish";
-    }
-}
-
-// BIRTHDAY MUSIC CONTROL
-
-function toggleBirthdayMusic() {
-    const music = document.getElementById("birthdayMusic");
-    const button = document.getElementById("musicToggle");
-
-    if (music.paused) {
-        music.play().then(function () {
-            button.innerHTML = "♫";
-        }).catch(function () {
-            button.innerHTML = "▶";
-        });
-    } else {
-        music.pause();
-        button.innerHTML = "▶";
-    }
-}
-
-</script></body>
+</body>
 </html>
