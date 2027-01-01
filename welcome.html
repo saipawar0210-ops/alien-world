@@ -3565,17 +3565,24 @@ function toggleBirthdayMusic() {
     const music = document.getElementById("birthdayMusic");
     const button = document.getElementById("musicToggle");
 
+    // Keep button visible
+    button.style.display = "block";
+
     if (music.paused) {
+
         music.play().then(function () {
             button.innerHTML = "♫";
-        }).catch(function () {
+        }).catch(function (error) {
             button.innerHTML = "▶";
+            console.log("Music error:", error);
         });
+
     } else {
+
         music.pause();
         button.innerHTML = "▶";
+
     }
 }
-
 </script></body>
 </html>
