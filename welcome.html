@@ -3440,9 +3440,24 @@ function zorbySpeak() {
     setTimeout(function () {
         document.getElementById("birthdayScene").style.display = "none";
         document.getElementById("birthdayPage").style.display = "block";
-window.scrollTo(0, 0);
-document.body.style.overflow = "auto";
+
+        // SHOW MUSIC BUTTON
+        const button = document.getElementById("musicToggle");
+        button.style.display = "block";
+
+        // START BIRTHDAY MUSIC
+        const music = document.getElementById("birthdayMusic");
+
+        music.play().then(function () {
+            button.innerHTML = "♫";
+        }).catch(function () {
+            button.innerHTML = "▶";
+        });
+
+        window.scrollTo(0, 0);
+        document.body.style.overflow = "auto";
     }, 2000);
+
     return;
 }
     const sentence = zorbyLines[zorbyIndex];
